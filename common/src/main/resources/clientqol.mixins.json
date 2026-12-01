@@ -1,7 +1,0 @@
-{
-  "required": true,
-  "package": "q.x.mixin",
-  "compatibilityLevel": "JAVA_21",
-  "client": ["g"],
-  "injectors": {"defaultRequire": 1}
-}

@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "id": "clientqol",
+  "id": "fpsoptimizer",
   "version": "${version}",
-  "name": "ClientQoL",
-  "description": "Q.",
+  "name": "FPS Optimizer",
+  "description": "Client performance and rendering improvements.",
   "authors": ["Pozetiv"],
   "contact": { "homepage": "https://t.me/MostPacks" },
   "license": "All Rights Reserved",
   "environment": "client",
   "entrypoints": { "client": ["q.x.a"] },
-  "mixins": [{ "config": "clientqol.mixins.json", "environment": "client" }],
+  "mixins": [{ "config": "q.json", "environment": "client" }],
   "depends": { "fabricloader": ">=0.18.2", "fabric-api": "*", "minecraft": "${minecraftVersion}", "java": ">=21" }
 }

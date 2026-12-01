@@ -1,3 +1,7 @@
+buildscript {
+    repositories { mavenCentral() }
+    dependencies { classpath 'com.guardsquare:proguard-gradle:7.7.0' }
+}
 plugins { id 'fabric-loom' version '1.14.10' apply false }
 
 subprojects {
@@ -5,7 +9,7 @@ subprojects {
     apply plugin: 'fabric-loom'
     apply plugin: 'maven-publish'
     group = 'com.github.wery8090-glitch.clientqol'
-    version = '1.0.2'
+    version = '1.0.3'
     base { archivesName = "clientqol-${project.minecraftVersion}" }
     repositories { mavenCentral() }
     dependencies {
@@ -21,17 +25,23 @@ subprojects {
         filesMatching('fabric.mod.json') { expand(version: project.version, minecraftVersion: project.minecraftVersion) }
     }
     tasks.withType(JavaCompile).configureEach {
-        options.release = 21
-        options.encoding = 'UTF-8'
-        options.debug = false
-        options.compilerArgs += ['-g:none']
+        options.release = 21; options.encoding = 'UTF-8'; options.debug = false; options.compilerArgs += ['-g:none']
     }
     java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
+    task protectedJar(type: proguard.gradle.ProGuardTask) {
+        dependsOn remapJar
+        injars remapJar.archiveFile
+        outjars layout.buildDirectory.file("libs/${base.archivesName.get()}-${version}-protected.jar")
+        dontshrink(); dontoptimize(); dontwarn(); ignorewarnings(); keepdirectories()
+        keepattributes '*Annotation*,Signature,InnerClasses,EnclosingMethod'
+        keep 'public class q.x.a'
+        keep 'class q.x.mixin.g { *; }'
+        adaptclassstrings()
+        libraryjars "${System.getProperty('java.home')}/jmods/java.base.jmod"
+        doLast { copy { from layout.buildDirectory.file("libs/${base.archivesName.get()}-${version}-protected.jar"); into layout.buildDirectory.dir('libs'); rename { remapJar.archiveFileName.get() } } }
+    }
+    tasks.named('publishToMavenLocal') { dependsOn protectedJar }
     publishing {
-        publications {
-            mavenJava(MavenPublication) {
-                from components.java
-            }
-        }
+        publications { mavenJava(MavenPublication) { from components.java } }
     }
 }
