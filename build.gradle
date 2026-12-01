@@ -3,9 +3,10 @@ plugins { id 'fabric-loom' version '1.14.10' apply false }
 subprojects {
     def p = new Properties(); file('gradle.properties').withInputStream { p.load(it) }; p.each { k,v -> ext.set(k.toString(), v.toString()) }
     apply plugin: 'fabric-loom'
-    group = 'ru.mostpacks'
-    version = '1.0.0'
-    base { archivesName = "clientopt-${project.minecraftVersion}" }
+    apply plugin: 'maven-publish'
+    group = 'com.github.wery8090-glitch.clientqol'
+    version = '1.0.2'
+    base { archivesName = "clientqol-${project.minecraftVersion}" }
     repositories { mavenCentral() }
     dependencies {
         minecraft "com.mojang:minecraft:${project.minecraftVersion}"
@@ -26,4 +27,11 @@ subprojects {
         options.compilerArgs += ['-g:none']
     }
     java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
+    publishing {
+        publications {
+            mavenJava(MavenPublication) {
+                from components.java
+            }
+        }
+    }
 }
