@@ -1,0 +1,29 @@
+plugins { id 'fabric-loom' version '1.14.10' apply false }
+
+subprojects {
+    def p = new Properties(); file('gradle.properties').withInputStream { p.load(it) }; p.each { k,v -> ext.set(k.toString(), v.toString()) }
+    apply plugin: 'fabric-loom'
+    group = 'ru.mostpacks'
+    version = '1.0.0'
+    base { archivesName = "clientopt-${project.minecraftVersion}" }
+    repositories { mavenCentral() }
+    dependencies {
+        minecraft "com.mojang:minecraft:${project.minecraftVersion}"
+        mappings "net.fabricmc:yarn:${project.yarnVersion}:v2"
+        modImplementation 'net.fabricmc:fabric-loader:0.18.4'
+        modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabricApiVersion}"
+    }
+    sourceSets.main.java.srcDir rootProject.file('common/src/main/java')
+    sourceSets.main.resources.srcDir rootProject.file('common/src/main/resources')
+    processResources {
+        inputs.property 'version', project.version; inputs.property 'minecraftVersion', project.minecraftVersion
+        filesMatching('fabric.mod.json') { expand(version: project.version, minecraftVersion: project.minecraftVersion) }
+    }
+    tasks.withType(JavaCompile).configureEach {
+        options.release = 21
+        options.encoding = 'UTF-8'
+        options.debug = false
+        options.compilerArgs += ['-g:none']
+    }
+    java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
+}

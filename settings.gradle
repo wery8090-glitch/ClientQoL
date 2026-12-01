@@ -1,0 +1,5 @@
+pluginManagement {
+    repositories { maven { url = 'https://maven.fabricmc.net/' }; gradlePluginPortal(); mavenCentral() }
+}
+rootProject.name = 'clientopt'
+include 'mc1214', 'mc12111'
