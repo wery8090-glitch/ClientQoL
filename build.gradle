@@ -9,7 +9,7 @@ subprojects {
     apply plugin: 'fabric-loom'
     apply plugin: 'maven-publish'
     group = 'com.github.wery8090-glitch.clientqol'
-    version = '1.2.2'
+    version = '1.2.3'
     base { archivesName = "clientqol-${project.minecraftVersion}" }
     repositories { mavenCentral() }
     dependencies {
@@ -35,6 +35,7 @@ subprojects {
         dontshrink(); dontoptimize(); dontwarn(); ignorewarnings(); keepdirectories()
         keepattributes 'RuntimeVisibleAnnotations,RuntimeInvisibleAnnotations,AnnotationDefault,RuntimeVisibleParameterAnnotations,RuntimeInvisibleParameterAnnotations'
         keep 'public class q.x.a'
+        keep 'public class q.x.a { public void onInitializeClient(); }'
         keep 'class q.x.mixin.g { *; }'
         obfuscationdictionary rootProject.file('obfuscation.txt')
         classobfuscationdictionary rootProject.file('obfuscation.txt')
