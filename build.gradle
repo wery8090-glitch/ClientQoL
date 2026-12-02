@@ -9,13 +9,13 @@ subprojects {
     apply plugin: 'fabric-loom'
     apply plugin: 'maven-publish'
     group = 'com.github.wery8090-glitch.clientqol'
-    version = '1.2.0'
+    version = '1.2.1'
     base { archivesName = "clientqol-${project.minecraftVersion}" }
     repositories { mavenCentral() }
     dependencies {
         minecraft "com.mojang:minecraft:${project.minecraftVersion}"
         mappings "net.fabricmc:yarn:${project.yarnVersion}:v2"
-        modImplementation 'net.fabricmc:fabric-loader:0.18.4'
+        modImplementation "net.fabricmc:fabric-loader:${project.loaderVersion}"
         modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabricApiVersion}"
     }
     sourceSets.main.java.srcDir rootProject.file('common/src/main/java')
@@ -44,8 +44,12 @@ subprojects {
         libraryjars "${System.getProperty('java.home')}/jmods/java.base.jmod"
         doLast { copy { from layout.buildDirectory.file("libs/${base.archivesName.get()}-${version}-protected.jar"); into layout.buildDirectory.dir('libs'); rename { remapJar.archiveFileName.get() } } }
     }
+    task proguardJar {
+        dependsOn protectedJar
+    }
+    tasks.named('build') { dependsOn proguardJar }
     tasks.withType(Jar).configureEach { if (name.toLowerCase().contains('sources')) enabled = false }
-    tasks.named('publishToMavenLocal') { dependsOn protectedJar }
+    tasks.named('publishToMavenLocal') { dependsOn proguardJar }
     publishing {
         publications { mavenJava(MavenPublication) { from components.java } }
     }

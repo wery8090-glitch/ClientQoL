@@ -2,4 +2,4 @@ jdk:
   - openjdk21
 
 install:
-  - ./gradlew :mc1214:publishToMavenLocal :mc12111:publishToMavenLocal --no-daemon --refresh-dependencies
+  - ./gradlew :mc1214:build :mc12111:build --no-daemon --refresh-dependencies
