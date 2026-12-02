@@ -15,12 +15,12 @@ public final class c extends Screen {
         addToggle(x, y += 25, "E", () -> a.C.u, v -> a.C.u = v);
         addToggle(x, y += 25, "F", () -> a.C.v, v -> a.C.v = v);
         addToggle(x, y += 25, "G", () -> a.C.w, v -> a.C.w = v);
-        addDrawableChild(ButtonWidget.builder(Text.literal(e.a(83,54,62,54)), z -> { a.C = b.load(); rebuild(); }).dimensions(x, y += 32, w, 20).build());
+        addDrawableChild(ButtonWidget.builder(Text.literal(e.a(83,54,62,54)), z -> { a.C = b.a(); rebuild(); }).dimensions(x, y += 32, w, 20).build());
         addDrawableChild(ButtonWidget.builder(Text.literal(e.a(24,54,46,53)), z -> close()).dimensions(x, y += 26, w, 20).build());
     }
     private interface 取布尔 { boolean get(); } private interface 设布尔 { void set(boolean value); }
     private void addToggle(int x, int y, String label, 取布尔 get, 设布尔 set) {
-        ButtonWidget z = ButtonWidget.builder(Text.empty(), button -> { set.set(!get.get()); a.C.save(); button.setMessage(Text.literal(label + ":" + (get.get() ? "1" : "0"))); }).dimensions(x, y, 240, 20).build();
+        ButtonWidget z = ButtonWidget.builder(Text.empty(), button -> { set.set(!get.get()); a.C.b(); button.setMessage(Text.literal(label + ":" + (get.get() ? "1" : "0"))); }).dimensions(x, y, 240, 20).build();
         z.setMessage(Text.literal(label + ":" + (get.get() ? "1" : "0"))); addDrawableChild(z);
     }
     private void rebuild() { clearChildren(); init(); }

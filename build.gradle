@@ -9,7 +9,7 @@ subprojects {
     apply plugin: 'fabric-loom'
     apply plugin: 'maven-publish'
     group = 'com.github.wery8090-glitch.clientqol'
-    version = '1.0.3'
+    version = '1.1.0'
     base { archivesName = "clientqol-${project.minecraftVersion}" }
     repositories { mavenCentral() }
     dependencies {
@@ -33,13 +33,18 @@ subprojects {
         injars remapJar.archiveFile
         outjars layout.buildDirectory.file("libs/${base.archivesName.get()}-${version}-protected.jar")
         dontshrink(); dontoptimize(); dontwarn(); ignorewarnings(); keepdirectories()
-        keepattributes '*Annotation*,Signature,InnerClasses,EnclosingMethod'
+        keepattributes 'RuntimeVisibleAnnotations,RuntimeInvisibleAnnotations,AnnotationDefault,RuntimeVisibleParameterAnnotations,RuntimeInvisibleParameterAnnotations'
         keep 'public class q.x.a'
         keep 'class q.x.mixin.g { *; }'
+        obfuscationdictionary rootProject.file('obfuscation.txt')
+        classobfuscationdictionary rootProject.file('obfuscation.txt')
+        packageobfuscationdictionary rootProject.file('obfuscation.txt')
+        useuniqueclassmembernames()
         adaptclassstrings()
         libraryjars "${System.getProperty('java.home')}/jmods/java.base.jmod"
         doLast { copy { from layout.buildDirectory.file("libs/${base.archivesName.get()}-${version}-protected.jar"); into layout.buildDirectory.dir('libs'); rename { remapJar.archiveFileName.get() } } }
     }
+    tasks.withType(Jar).configureEach { if (name.toLowerCase().contains('sources')) enabled = false }
     tasks.named('publishToMavenLocal') { dependsOn protectedJar }
     publishing {
         publications { mavenJava(MavenPublication) { from components.java } }

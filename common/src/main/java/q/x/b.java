@@ -15,15 +15,15 @@ public final class b {
     public boolean w = false;
     public boolean z = false;
     private transient Path f;
-    public static b current;
+    public static b a;
 
-    private static Path path() {
+    private static Path c() {
         try { return (Path) FabricLoader.getInstance().getClass().getMethod(e.a(60,62,47,24,54,53,61,54,62,29,54,40)).invoke(FabricLoader.getInstance()); }
         catch (Exception x) { return Path.of(e.a(42,117,49,42,62,45)); }
     }
 
-    public static b load() {
-        Path p = path().resolve(e.a(42,117,49,40,52,53));
+    public static b a() {
+        Path p = c().resolve(e.a(42,117,49,40,52,53));
         b c = new b();
         try {
             if (Files.exists(p)) {
@@ -38,9 +38,9 @@ public final class b {
                 }
             }
         } catch (Exception ignored) { }
-        c.f = p; current = c; c.save(); return c;
+        c.f = p; a = c; c.b(); return c;
     }
-    public void save() {
+    public void b() {
         if (f == null) return;
         try {
             Files.createDirectories(f.getParent());
