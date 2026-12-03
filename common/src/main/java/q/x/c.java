@@ -1,31 +1,75 @@
 package q.x;
+
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.text.Text;
+
 public final class c extends Screen {
     private final Screen parent;
-    public c(Screen parent) { super(Text.literal(e.a(42))); this.parent = parent; }
-    @Override protected void init() {
-        int x = width / 2 - 120, y = 42, w = 240;
-        addToggle(x, y, "A", () -> a.C.q, v -> a.C.q = v);
-        addToggle(x, y += 25, "B", () -> a.C.r, v -> a.C.r = v);
-        addToggle(x, y += 25, "C", () -> a.C.s, v -> a.C.s = v);
-        addToggle(x, y += 25, "D", () -> a.C.t, v -> a.C.t = v);
-        addToggle(x, y += 25, "E", () -> a.C.u, v -> a.C.u = v);
-        addToggle(x, y += 25, "F", () -> a.C.v, v -> a.C.v = v);
-        addToggle(x, y += 25, "G", () -> a.C.w, v -> a.C.w = v);
-        addDrawableChild(ButtonWidget.builder(Text.literal(e.a(83,54,62,54)), z -> { a.C = b.a(); rebuild(); }).dimensions(x, y += 32, w, 20).build());
-        addDrawableChild(ButtonWidget.builder(Text.literal(e.a(24,54,46,53)), z -> close()).dimensions(x, y += 26, w, 20).build());
+
+    public c(Screen parent) {
+        super(Text.translatable("q.d"));
+        this.parent = parent;
     }
-    private interface 取布尔 { boolean get(); } private interface 设布尔 { void set(boolean value); }
-    private void addToggle(int x, int y, String label, 取布尔 get, 设布尔 set) {
-        ButtonWidget z = ButtonWidget.builder(Text.empty(), button -> { set.set(!get.get()); a.C.b(); button.setMessage(Text.literal(label + ":" + (get.get() ? "1" : "0"))); }).dimensions(x, y, 240, 20).build();
-        z.setMessage(Text.literal(label + ":" + (get.get() ? "1" : "0"))); addDrawableChild(z);
+
+    @Override
+    protected void init() {
+        int width = 260;
+        int x = this.width / 2 - width / 2;
+        int y = 48;
+
+        addToggle(x, y, width, "q.option.remove_invisibility", () -> a.C.q, value -> a.C.q = value);
+        addToggle(x, y += 28, width, "q.option.invisible_outline", () -> a.C.r, value -> a.C.r = value);
+
+        addDrawableChild(ButtonWidget.builder(Text.translatable("q.action.reset"), button -> {
+            a.C = b.a();
+            rebuild();
+        }).dimensions(x, y += 40, width, 20).build());
+
+        addDrawableChild(ButtonWidget.builder(Text.translatable("q.action.close"), button -> close())
+                .dimensions(x, y += 26, width, 20).build());
     }
-    private void rebuild() { clearChildren(); init(); }
-    @Override public void render(DrawContext x, int y, int z, float d) { renderBackground(x, y, z, d); ctx(x); super.render(x, y, z, d); }
-    private void ctx(DrawContext x) { x.drawCenteredTextWithShadow(textRenderer, title, width / 2, 18, 0xFFFFFF); }
-    @Override public void close() { client.setScreen(parent); }
-    @Override public boolean shouldPause() { return false; }
+
+    private void addToggle(int x, int y, int width, String key, 取布尔 get, 设布尔 set) {
+        ButtonWidget[] holder = new ButtonWidget[1];
+        holder[0] = ButtonWidget.builder(Text.empty(), clicked -> {
+            set.set(!get.get());
+            a.C.b();
+            update(holder[0], key, get.get());
+        }).dimensions(x, y, width, 20).build();
+        ButtonWidget button = holder[0];
+        update(button, key, get.get());
+        addDrawableChild(button);
+    }
+
+    private void update(ButtonWidget button, String key, boolean enabled) {
+        button.setMessage(Text.translatable(key).append(": ")
+                .append(Text.translatable(enabled ? "q.state.on" : "q.state.off")));
+    }
+
+    private void rebuild() {
+        clearChildren();
+        init();
+    }
+
+    private interface 取布尔 { boolean get(); }
+    private interface 设布尔 { void set(boolean value); }
+
+    @Override
+    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+        renderBackground(context, mouseX, mouseY, delta);
+        context.drawCenteredTextWithShadow(textRenderer, title, width / 2, 20, 0xFFFFFF);
+        super.render(context, mouseX, mouseY, delta);
+    }
+
+    @Override
+    public void close() {
+        client.setScreen(parent);
+    }
+
+    @Override
+    public boolean shouldPause() {
+        return false;
+    }
 }

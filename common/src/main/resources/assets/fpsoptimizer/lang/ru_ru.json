@@ -1,0 +1,11 @@
+{
+  "q.a": "Открыть настройки FPS Optimizer",
+  "q.c": "Убирать эффект невидимости",
+  "q.d": "FPS Optimizer",
+  "q.option.remove_invisibility": "Убирать эффект невидимости",
+  "q.option.invisible_outline": "Контур невидимых игроков",
+  "q.action.reset": "Сбросить настройки",
+  "q.action.close": "Закрыть",
+  "q.state.on": "ВКЛ",
+  "q.state.off": "ВЫКЛ"
+}

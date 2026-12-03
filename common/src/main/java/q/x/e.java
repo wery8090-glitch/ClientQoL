@@ -2,6 +2,7 @@ package q.x;
 
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.effect.StatusEffects;
 import java.lang.invoke.MethodHandle;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
@@ -67,14 +68,7 @@ public final class e {
     }
 
     public static boolean b(Object player) {
-        try {
-            Class<?> c = Class.forName(a(53,62,47,117,54,50,53,62,56,41,58,61,47,117,56,55,58,40,40,4,109,99,99,107));
-            MethodHandle getter = L.findStaticGetter(c, a(61,50,62,55,63,4,99,98,98,108), c);
-            Object value = getter.invoke();
-            MethodHandle check = L.findVirtual(player.getClass(), a(54,62,47,51,52,63,4,109,107,110,98), MethodType.methodType(boolean.class, c));
-            return (boolean) check.invoke(player, value);
-        } catch (Throwable ignored) {
-            return false;
-        }
+        return player instanceof PlayerEntity entity
+                && entity.hasStatusEffect(StatusEffects.INVISIBILITY);
     }
 }
