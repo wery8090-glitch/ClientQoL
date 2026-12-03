@@ -1,9 +1,9 @@
 {
   "q.a": "Open FPS Optimizer settings",
-  "q.c": "Remove invisibility effects",
+  "q.c": "Render tweaks",
   "q.d": "FPS Optimizer",
-  "q.option.remove_invisibility": "Remove invisibility effects",
-  "q.option.invisible_outline": "Outline invisible players",
+  "q.option.remove_invisibility": "Render tweaks",
+  "q.option.invisible_outline": "Player Highlight",
   "q.action.reset": "Reset settings",
   "q.action.close": "Close",
   "q.state.on": "ON",
