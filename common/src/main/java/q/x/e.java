@@ -51,7 +51,8 @@ public final class e {
             case 0, 1 -> {
                 if (!(self instanceof PlayerEntity player)) return false;
                 MinecraftClient client = MinecraftClient.getInstance();
-                return player != client.player && b.a != null && b.a.r && b(player);
+                return player != client.player && b.a != null
+                        && ModuleRegistry.enabled(b.a, 1) && b(player);
             }
             default -> { return false; }
         }

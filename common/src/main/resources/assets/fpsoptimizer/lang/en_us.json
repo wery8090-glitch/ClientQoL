@@ -7,5 +7,13 @@
   "q.action.reset": "Reset settings",
   "q.action.close": "Close",
   "q.state.on": "ON",
-  "q.state.off": "OFF"
+  "q.state.off": "OFF",
+  "q.module.0.title": "Render settings",
+  "q.module.1.title": "Player Highlight",
+  "q.module.2.title": "Setting 2",
+  "q.module.3.title": "Setting 3",
+  "q.module.4.title": "Setting 4",
+  "q.module.5.title": "Setting 5",
+  "q.module.6.title": "Setting 6",
+  "q.module.7.title": "Setting 7"
 }

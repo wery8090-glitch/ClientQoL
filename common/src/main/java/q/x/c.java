@@ -17,30 +17,32 @@ public final class c extends Screen {
     protected void init() {
         int width = 260;
         int x = this.width / 2 - width / 2;
-        int y = 48;
-
-        addToggle(x, y, width, "q.option.remove_invisibility", () -> a.C.q, value -> a.C.q = value);
-        addToggle(x, y += 28, width, "q.option.invisible_outline", () -> a.C.r, value -> a.C.r = value);
+        int y = 40;
+        for (int index = 0; index < ModuleRegistry.COUNT; index++) {
+            addToggle(x, y, width, index);
+            y += 23;
+        }
 
         addDrawableChild(ButtonWidget.builder(Text.translatable("q.action.reset"), button -> {
             a.C = b.a();
             rebuild();
-        }).dimensions(x, y += 40, width, 20).build());
+        }).dimensions(x, y + 10, width, 20).build());
 
         addDrawableChild(ButtonWidget.builder(Text.translatable("q.action.close"), button -> close())
-                .dimensions(x, y += 26, width, 20).build());
+                .dimensions(x, y + 36, width, 20).build());
     }
 
-    private void addToggle(int x, int y, int width, String key, 取布尔 get, 设布尔 set) {
+    private void addToggle(int x, int y, int width, int index) {
+        String key = "q.module." + index + ".title";
         ButtonWidget[] holder = new ButtonWidget[1];
         holder[0] = ButtonWidget.builder(Text.empty(), clicked -> {
-            set.set(!get.get());
+            boolean next = !ModuleRegistry.enabled(a.C, index);
+            ModuleRegistry.setEnabled(a.C, index, next);
             a.C.b();
-            update(holder[0], key, get.get());
+            update(holder[0], key, next);
         }).dimensions(x, y, width, 20).build();
-        ButtonWidget button = holder[0];
-        update(button, key, get.get());
-        addDrawableChild(button);
+        update(holder[0], key, ModuleRegistry.enabled(a.C, index));
+        addDrawableChild(holder[0]);
     }
 
     private void update(ButtonWidget button, String key, boolean enabled) {
@@ -53,13 +55,10 @@ public final class c extends Screen {
         init();
     }
 
-    private interface 取布尔 { boolean get(); }
-    private interface 设布尔 { void set(boolean value); }
-
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         renderBackground(context, mouseX, mouseY, delta);
-        context.drawCenteredTextWithShadow(textRenderer, title, width / 2, 20, 0xFFFFFF);
+        context.drawCenteredTextWithShadow(textRenderer, title, width / 2, 16, 0xFFFFFF);
         super.render(context, mouseX, mouseY, delta);
     }
 

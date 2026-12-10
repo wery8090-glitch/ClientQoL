@@ -7,5 +7,13 @@
   "q.action.reset": "Сбросить настройки",
   "q.action.close": "Закрыть",
   "q.state.on": "ВКЛ",
-  "q.state.off": "ВЫКЛ"
+  "q.state.off": "ВЫКЛ",
+  "q.module.0.title": "Настройки рендера",
+  "q.module.1.title": "Подсветка игроков",
+  "q.module.2.title": "Настройка 2",
+  "q.module.3.title": "Настройка 3",
+  "q.module.4.title": "Настройка 4",
+  "q.module.5.title": "Настройка 5",
+  "q.module.6.title": "Настройка 6",
+  "q.module.7.title": "Настройка 7"
 }
